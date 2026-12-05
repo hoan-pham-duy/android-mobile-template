@@ -13,7 +13,7 @@ dependencies {
 
     api(libs.kotlinx.serialization.json)
     api(platform(libs.okhttp.bom))
-    api(libs.okhttp)
+    api(libs.okhttp.core)
     api(libs.retrofit.core)
     implementation(libs.okhttp.logging)
     implementation(libs.retrofit.kotlinx.serialization)

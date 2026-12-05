@@ -10,7 +10,7 @@ android {
 dependencies {
     api(libs.androidx.compose.material3)
     api(libs.androidx.compose.material.icons.core)
-    api(libs.androidx.compose.ui)
+    api(libs.androidx.compose.ui.base)
 
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.robolectric)
