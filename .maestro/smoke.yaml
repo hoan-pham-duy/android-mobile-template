@@ -1,0 +1,24 @@
+# Black-box smoke test run against an installed devDebug build.
+#   maestro test .maestro/
+appId: com.example.template.dev.debug
+name: Smoke - browse posts and open settings
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Posts"
+    timeout: 15000
+- assertVisible:
+    id: "posts:list"
+    optional: true
+- tapOn:
+    id: "posts:item:1"
+- assertVisible:
+    id: "postDetail:content"
+- tapOn:
+    id: "postDetail:back"
+- tapOn:
+    id: "nav:SETTINGS"
+- assertVisible: "Share usage and crash data"
+- tapOn: "Dark"
+- back

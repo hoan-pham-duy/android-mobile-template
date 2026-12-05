@@ -1,0 +1,28 @@
+# Gradle / build
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.kotlin/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+.vscode/
+
+# Secrets — never commit these
+keystore.properties
+*.jks
+*.keystore
+!debug.keystore
+google-services.json
+play-service-account.json
+
+# Misc
+*.log
+*.hprof
+.maestro/tests/

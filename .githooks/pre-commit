@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Formats staged Kotlin files before committing. Enable with: ./scripts/install-git-hooks.sh
+set -euo pipefail
+
+if git diff --cached --name-only --diff-filter=ACM | grep -qE '\.(kt|kts)$'; then
+  echo "pre-commit: running spotlessApply..."
+  ./gradlew spotlessApply --quiet
+  # Re-stage files that were already staged so formatting fixes are included.
+  git diff --cached --name-only --diff-filter=ACM | grep -E '\.(kt|kts)$' | xargs git add
+fi

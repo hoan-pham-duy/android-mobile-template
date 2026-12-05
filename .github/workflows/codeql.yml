@@ -1,0 +1,38 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '23 4 * * 1'
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: Analyze (java-kotlin)
+    # Code scanning is free for public repos; private repos need GitHub Advanced Security.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: java-kotlin
+          build-mode: manual
+
+      # CodeQL must observe compilation, so bypass the build and configuration caches.
+      - name: Build
+        run: ./gradlew :app:assembleDevDebug --no-build-cache --no-configuration-cache --rerun-tasks
+
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: /language:java-kotlin

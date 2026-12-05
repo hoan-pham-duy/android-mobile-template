@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_posts_title">Posts</string>
+    <string name="feature_posts_empty">No posts yet. Pull down to refresh.</string>
+    <string name="feature_posts_retry">Retry</string>
+    <string name="feature_posts_error_network">You appear to be offline. Check your connection and try again.</string>
+    <string name="feature_posts_error_unknown">Something went wrong. Please try again.</string>
+    <string name="feature_posts_detail_title">Post</string>
+    <string name="feature_posts_detail_not_found">This post is no longer available.</string>
+    <string name="feature_posts_back">Back</string>
+    <string name="feature_posts_author">Author #%1$d</string>
+</resources>

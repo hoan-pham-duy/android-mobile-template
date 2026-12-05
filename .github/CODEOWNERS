@@ -1,0 +1,4 @@
+# Default reviewers for everything. Replace with your GitHub team, e.g.:
+# *                       @your-org/android
+# /.github/               @your-org/platform
+# /build-logic/           @your-org/platform

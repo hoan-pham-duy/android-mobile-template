@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and lower. Only user preferences are backed up; the post cache is re-fetchable. -->
+<full-backup-content>
+    <include domain="file" path="datastore/user_preferences.preferences_pb" />
+</full-backup-content>

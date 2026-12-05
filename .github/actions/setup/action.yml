@@ -1,0 +1,24 @@
+name: Setup build environment
+description: Checks out nothing; installs JDK 17 and configures Gradle with caching.
+inputs:
+  cache-read-only:
+    description: Only read from the Gradle cache (true on PRs to avoid cache pollution).
+    required: false
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        cache-read-only: ${{ inputs.cache-read-only }}
+
+    - name: Make gradlew executable
+      shell: bash
+      run: chmod +x ./gradlew

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Fast checks before pushing. Skip once with: git push --no-verify
+set -euo pipefail
+echo "pre-push: running detekt + unit tests..."
+./gradlew detekt testDebugUnitTest testDevDebugUnitTest --quiet
