@@ -41,6 +41,11 @@ class Screen:
     def tap(self, locator):
         self.wait.until(ec.element_to_be_clickable(locator)).click()
 
+    def wait_for_attribute(self, locator, name: str, expected: str):
+        """Waits until the element's attribute equals `expected` (state may update asynchronously)."""
+        self.wait.until(lambda d: d.find_element(*locator).get_attribute(name) == expected)
+        return self.find(locator)
+
     def is_visible(self, locator) -> bool:
         try:
             self.find(locator)

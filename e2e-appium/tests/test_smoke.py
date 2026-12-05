@@ -35,8 +35,9 @@ def test_settings_toggle_theme_and_return(screen):
     assert screen.find(SETTINGS_TELEMETRY).is_displayed()
     assert screen.find(by_text("Share usage and crash data")).is_displayed()
 
+    # Compose exposes a selected radio-style row (Role.RadioButton) as checked, not selected.
     screen.tap(THEME_DARK)
-    assert screen.find(THEME_DARK).get_attribute("selected") == "true"
+    assert screen.wait_for_attribute(THEME_DARK, "checked", "true").is_displayed()
 
     screen.tap(NAV_POSTS)
     assert screen.find(POSTS_LIST).is_displayed()
