@@ -1,0 +1,84 @@
+name: E2E (Appium)
+
+# Runs the Appium/pytest suite in e2e-appium/ on an Android emulator, using the same
+# scripts/appium-e2e.sh developers run locally.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'e2e-appium/**'
+      - 'scripts/appium-e2e.sh'
+      - '.github/workflows/appium.yml'
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: appium-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  appium:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: ./.github/actions/setup
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build devDebug APK
+        run: ./gradlew :app:assembleDevDebug
+
+      - name: Install Appium and UiAutomator2 driver
+        run: |
+          npm install -g appium
+          appium driver install uiautomator2
+
+      - name: Run Appium tests on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SKIP_BUILD: '1'
+          APPIUM_WAIT_SECONDS: '45'
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: ./scripts/appium-e2e.sh
+
+      - name: Publish test report
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: build/appium/junit.xml
+          check_name: Appium test results
+        continue-on-error: true
+
+      - name: Upload Appium logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-results
+          path: build/appium/
+          if-no-files-found: ignore
