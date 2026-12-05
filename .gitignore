@@ -26,3 +26,8 @@ play-service-account.json
 *.log
 *.hprof
 .maestro/tests/
+
+# Appium E2E
+e2e-appium/.venv/
+e2e-appium/**/__pycache__/
+.pytest_cache/

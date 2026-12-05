@@ -1,7 +1,7 @@
 # Convenience wrappers around Gradle. Run `make help` for the list.
 GRADLE := ./gradlew
 
-.PHONY: help build install format lint test coverage android-test e2e check release clean hooks
+.PHONY: help build install format lint test coverage android-test e2e appium check release clean hooks
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -30,6 +30,9 @@ android-test: ## Instrumented tests on a connected device/emulator
 e2e: build ## Maestro flows (requires maestro CLI and a running device)
 	adb install -r app/build/outputs/apk/dev/debug/app-dev-debug.apk
 	maestro test .maestro/
+
+appium: ## Appium smoke tests on a local emulator (see e2e-appium/README.md)
+	./scripts/appium-e2e.sh
 
 check: lint test ## Everything CI runs except device tests
 

@@ -88,6 +88,7 @@ Each flavor defines its own `BASE_URL` in `app/build.gradle.kts`.
 | Coverage reports | `make coverage` → `*/build/reports/coverage/` |
 | Instrumented tests | `make android-test` (device/emulator required) |
 | E2E (Maestro) | `make e2e` |
+| E2E (Appium, local emulator) | `make appium` — see [e2e-appium/README.md](e2e-appium/README.md) |
 | Everything CI checks (no device) | `make check` |
 | Signed release bundle | `make release` |
 
@@ -100,6 +101,7 @@ Each flavor defines its own `BASE_URL` in `app/build.gradle.kts`.
 | Room DAOs | `core/database/src/androidTest` | Device / emulator |
 | Full-app navigation with faked data layer (Hilt `@TestInstallIn`) | `app/src/androidTest` | Device / emulator |
 | Black-box user flows | `.maestro/` | Device / emulator (nightly CI) |
+| Black-box user flows (Appium, pytest) | `e2e-appium/` | Local emulator / device |
 
 Fakes for repositories and analytics live in `core:testing` and are shared across modules.
 
