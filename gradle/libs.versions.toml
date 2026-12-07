@@ -33,10 +33,10 @@ retrofit = "2.11.0"
 
 # --- Logging / Monitoring --------------------------------------------------
 timber = "5.0.1"
-firebaseBom = "33.7.0"
-googleServicesPlugin = "4.4.2"
-firebaseCrashlyticsPlugin = "3.0.2"
-firebasePerfPlugin = "1.4.2"
+firebaseBom = "35.2.0"
+googleServicesPlugin = "4.6.0"
+firebaseCrashlyticsPlugin = "3.0.8"
+firebasePerfPlugin = "2.0.2"
 leakcanary = "2.14"
 
 # --- Testing ---------------------------------------------------------------
